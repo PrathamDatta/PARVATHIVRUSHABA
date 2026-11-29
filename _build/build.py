@@ -144,7 +144,7 @@ FAQ_GENERAL = [
 ]
 
 # ---------------------------------------------------------------- layout pieces
-NAV = [("/", "Home"), ("/about/", "About"), ("/services/", "Services"), ("/industries/", "Industries"), ("/compliance/", "Compliance"), ("/careers/", "Careers"), ("/contact/", "Contact")]
+NAV = [("/", "Home"), ("/about/", "About"), ("/services/", "Services"), ("/industries/", "Industries"), ("/compliance/", "Compliance"), ("/careers/", "Careers"), ("/events/", "Events"), ("/contact/", "Contact")]
 
 def header(path):
     def cur(p): return ' aria-current="page"' if (path == p or (p != "/" and path.startswith(p))) else ""
@@ -429,7 +429,7 @@ def home():
 <p class="lead">We believe people are the foundation of every successful organization. Our commitment is to connect the right talent with the right opportunities while helping businesses build productive and reliable teams.</p>
 <div class="btn-row" style="margin-top:20px"><a class="btn" href="/about/">About us {ic("arrow","go")}</a></div></div><ul class="strengths" style="list-style:none;padding:0;margin:0">{strengths}</ul></div></div></section>'''
     faq = f'''<section class="section" id="faq"><div class="container"><div class="section-head center"{R()}><p class="eyebrow">FAQ</p><h2>Quick answers</h2></div>{faq_html(FAQ_GENERAL, True)}</div></section>'''
-    body = hero + stats + marquee + services + process + wheel + tiers + industries + why + cert_section() + leader_strip() + faq + cta_band()
+    body = ticker() + hero + stats + marquee + services + process + wheel + tiers + industries + why + cert_section() + leader_strip() + faq + cta_band()
     return page("/", "Manpower, Staffing & HR Solutions in Bengaluru | Parvathi Vrushabha HR Solution LLP",
                 "Bengaluru HR & workforce solutions LLP: manpower supply, staffing & placement, campus recruitment, housekeeping & facility management, payroll, HR audits and EPF/ESI compliance.",
                 body, extra=[faq_schema(FAQ_GENERAL)])
@@ -629,6 +629,46 @@ def contact_page():
                 f"Call {P1} / {P2}, WhatsApp or email {E1}. Office: Raju Layout Main Road, Nagadevanahalli, Jnanabharathi Post, Bengaluru 560056.",
                 body, [("Home", "/"), ("Contact", None)], [{"@type": "ContactPage", "@id": SITE + "/contact/#contact", "url": SITE + "/contact/", "about": {"@id": SITE + "/#org"}}])
 
+
+# ---------------------------------------------------------------- events
+EVENTS = [dict(
+    id="mou-primax", title="MOU with Primax Eduacademy LLP", badge="Latest · Campus placement MOU",
+    venue="St. Anne's First Grade College for Women, Miller Road, Bangalore – 52",
+    summary="St. Anne's First Grade College for Women, Miller Road, Bangalore – 52, has signed an MOU and agreement, jointly with Primax Eduacademy LLP, for college campus placement.",
+    tentative="27 February 2027", tentative_iso="2027-02-27",
+    tags=["Campus placement", "MOU", "Bangalore"],
+    images=[("mou-primax-1", "Signing of the campus placement MOU at St. Anne's First Grade College for Women: exchange of the signed documents"),
+            ("mou-primax-2", "Presentation of the MOU documents and a memento at St. Anne's First Grade College for Women"),
+            ("mou-primax-3", "Representatives gathered at St. Anne's First Grade College for Women after the MOU and agreement signing")],
+)]
+
+def ticker():
+    items = "".join(f'<a href="/events/#{e["id"]}"><b>{esc(e["title"])}</b> — {esc(e["summary"])} <span class="tk-date">Tentative campus placement: {e["tentative"]}</span></a>' for e in EVENTS)
+    return f'''<div class="ticker" role="region" aria-label="Latest news"><span class="tk-badge"><i></i>Latest</span><div class="tk-view"><div class="tk-track">{items}{items}{items}{items}</div></div></div>'''
+
+def events_page():
+    trail = [("Home", "/"), ("Events", None)]
+    body = page_hero(trail, 'Events &amp; <span class="hl">milestones</span>', f"Campus partnerships, MOUs and milestones from {NAME}.")
+    arts = ""
+    for e in EVENTS:
+        cover = e["images"][0]
+        gal = "".join(f'''<a class="ev-ph" href="/assets/img/events/{n}.webp" data-lightbox data-cap="{esc(cap)}"{R(i)}><img src="/assets/img/events/{n}-thumb.webp" width="720" height="405" alt="{esc(cap)}" loading="lazy"><span>{ic("search")}</span></a>''' for i, (n, cap) in enumerate(e["images"]))
+        tags = "".join(f"<span>{esc(t)}</span>" for t in e["tags"])
+        arts += f'''<article class="event" id="{e["id"]}"><div class="event-cover"{R(0, "left")}><a href="/assets/img/events/{cover[0]}.webp" data-lightbox data-cap="{esc(cover[1])}"><img src="/assets/img/events/{cover[0]}.webp" width="1280" height="720" alt="{esc(cover[1])}" fetchpriority="high"></a><span class="ev-badge">{esc(e["badge"])}</span></div>
+<div class="event-body"{R(1, "right")}><div class="quals">{tags}</div><h2>{esc(e["title"])}</h2><p class="ev-venue">{ic("pin")} {esc(e["venue"])}</p><p class="lead" style="font-size:1.1rem">{esc(e["summary"])}</p>
+<div class="countdown" data-countdown="{e["tentative_iso"]}"><div class="cd-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><b data-cdnum>0</b><small>days to go</small></div>
+<div><p class="cd-label">Tentative campus placement date</p><p class="cd-date">{e["tentative"]}</p><p class="form-note" style="margin:0">Tentative date for the current students; subject to confirmation.</p></div></div></div></article>
+<div class="section-head" style="margin:56px 0 24px"{R()}><p class="eyebrow">Photo gallery</p><h3 style="font-size:1.5rem">From the MOU signing</h3></div><div class="ev-gallery">{gal}</div>'''
+    body += f'''<section class="section"><div class="container">{arts}
+<div class="panel center" style="margin-top:64px"{R(0, "zoom")}><div class="icon-badge" style="margin-inline:auto">{ic("calendar")}</div><h3>More events coming soon</h3><p style="color:var(--ink-2);max-width:56ch;margin-inline:auto">Campus drives, college partnerships and milestones will be added here. Want your institution featured, or to host a drive with us?</p><a class="btn" href="/contact/?service=Campus%20recruitment">Partner with us {ic("arrow","go")}</a></div></div></section>'''
+    sch = [{"@type": "CollectionPage", "@id": SITE + "/events/#page", "url": SITE + "/events/", "name": "Events", "isPartOf": {"@id": SITE + "/#website"}},
+           {"@type": "ItemList", "name": "Events", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/events/#{e['id']}", "name": e["title"]} for i, e in enumerate(EVENTS)]}]
+    sch += [{"@type": "Article", "@id": f"{SITE}/events/#{e['id']}-article", "headline": e["title"], "description": e["summary"], "image": f"{SITE}/assets/img/events/{e['images'][0][0]}.webp",
+             "datePublished": TODAY, "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": f"{SITE}/events/#{e['id']}"} for e in EVENTS]
+    return page("/events/", f"Events: MOU with Primax Eduacademy for Campus Placement | {NAME}",
+                "Latest events from Parvathi Vrushabha HR Solution LLP: St. Anne's First Grade College for Women, Bangalore signs MOU with Primax Eduacademy LLP for campus placement.",
+                body, trail, sch)
+
 def not_found():
     body = f'''<section class="page-hero"><div class="container center"><img src="/assets/img/logo.webp" width="160" height="160" alt="" style="margin:0 auto 20px;animation:bob 5s ease-in-out infinite"><p class="eyebrow" style="justify-content:center">Error 404</p><h1 style="max-width:none">This page took a <span class="hl">day off</span></h1>
 <p class="lead">The page you're looking for doesn't exist or has moved.</p><div class="btn-row" style="justify-content:center;margin-top:24px"><a class="btn" href="/">Back to home</a><a class="btn ghost" href="/contact/">Contact us</a></div></div></section>'''
@@ -637,7 +677,7 @@ def not_found():
 # ================================================================ run
 PAGES = [("/", home())]
 PAGES += [("/about/", about()), ("/services/", services_page())] + [(f"/services/{s['slug']}/", service_page(s["slug"])) for s in SERVICES]
-PAGES += [("/about/entrepreneurial-legacy/", legacy_page()), ("/industries/", industries_page()), ("/compliance/", compliance_page()), ("/careers/", careers_page()), ("/contact/", contact_page()), ("/404.html", not_found())]
+PAGES += [("/about/entrepreneurial-legacy/", legacy_page()), ("/events/", events_page()), ("/industries/", industries_page()), ("/compliance/", compliance_page()), ("/careers/", careers_page()), ("/contact/", contact_page()), ("/404.html", not_found())]
 for p, c in PAGES: write(p, c)
 
 prio = {"/": "1.0", "/services/": "0.9", "/contact/": "0.8", "/about/": "0.8"}
@@ -674,6 +714,7 @@ with open(os.path.join(ROOT, "llms.txt"), "w") as f:
 - [Home]({SITE}/): Overview of services, process and FAQs
 - [About us]({SITE}/about/): Vision, mission, ten core values, strengths
 - [Entrepreneurial legacy]({SITE}/about/entrepreneurial-legacy/): Founder and director profiles, company established 2026
+- [Events]({SITE}/events/): Latest news — St. Anne's First Grade College for Women signed an MOU with Primax Eduacademy LLP for campus placement (tentative placement date 27 Feb 2027)
 - [Services]({SITE}/services/): All four service lines
 - [Industries]({SITE}/industries/): Nine industries served
 - [Registrations & Compliance]({SITE}/compliance/): Registrations maintained (subject to applicability and validity) and statutory support (EPF, ESI, PT, LWF, contract labour, factory, gratuity, bonus)
