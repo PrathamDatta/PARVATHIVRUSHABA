@@ -105,7 +105,7 @@ INDUSTRIES = [
 ]
 
 REGISTRATIONS = ["LLP Certificate of Incorporation", "PAN Registration", "GST Registration", "Shops & Commercial Establishments Registration", "EPF Registration", "ESI Registration",
-                 "Professional Tax Registration", "MSME / Udyam Registration", "Contract Labour Licence, as applicable", "Labour Law Compliance Registrations", "ISO 9001:2015, ISO 14001:2015 & ISO 45001:2018 Certifications", "Campus Placement and Institutional Agreements"]
+                 "Professional Tax Registration", "MSME / Udyam Registration", "Contract Labour Licence, as applicable", "Labour Law Compliance Registrations", "Campus Placement and Institutional Agreements"]
 
 STATUTORY = [
  ("EPF", "Employees' Provident Fund", "Registration, contribution and filing support for provident fund.", "shield"),
@@ -387,7 +387,7 @@ def home():
     stats = f'''<div class="container"><div class="stats" role="list" aria-label="Company at a glance">
 <div class="stat" role="listitem"><b data-count="4">4</b><span>Core service lines</span></div><div class="stat" role="listitem"><b data-count="9">9</b><span>Industries served</span></div>
 <div class="stat" role="listitem"><b data-count="3">3</b><span>Workforce levels supplied</span></div><div class="stat" role="listitem"><b data-count="10">10</b><span>Core values we work by</span></div>
-<div class="stat" role="listitem"><b data-count="12">12</b><span>Registration &amp; compliance areas</span></div></div></div>'''
+<div class="stat" role="listitem"><b data-count="11">11</b><span>Registration &amp; compliance areas</span></div></div></div>'''
     marq = "".join(f'<span>{ic(i[2])}{esc(i[1])}</span>' for i in INDUSTRIES)
     marquee = f'<div class="marquee" style="margin-top:70px" aria-label="Industries we serve"><div class="marquee-track">{marq}{marq}</div></div>'
     services = f'''<section class="section" id="services"><div class="container"><div class="section-head center"{R()}><p class="eyebrow">What we do</p><h2>Four service lines. <span class="hl">One dependable partner.</span></h2>
